@@ -7,6 +7,8 @@ function required(key: string): string {
 }
 
 export const env = {
+  PORT: Number(required("PORT")),
   JWT_SECRET: required("JWT_SECRET"),
-  JWT_EXPIRES_IN: required("JWT_EXPIRE_IN") as StringValue,
+  JWT_EXPIRES_IN: required("JWT_EXPIRES_IN") as StringValue,
+  MONGODB_URI:required("MONGODB_URI") ,
 };
