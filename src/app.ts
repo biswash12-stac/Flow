@@ -1,9 +1,13 @@
 import  express  from "express";
-
+import router from "./moduels/auth/auth.route.js";
 const app = express()
 
 // middleware for using json express data
 app.use(express.json())
+
+// for login and register routes
+app.use("/api/v1/auth" , router)
+
 
 
 // demo route for test
