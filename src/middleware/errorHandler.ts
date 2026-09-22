@@ -87,9 +87,7 @@ export const globalErrorHandler = (
   let errors: any[] | undefined = undefined;
   let isOperational = false;
 
-  // ============================================
   // 1. Check if it's our custom AppError
-  // ============================================
   if (err instanceof AppError) {
     statusCode = err.statusCode;
     message = err.message;
