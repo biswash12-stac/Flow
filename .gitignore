@@ -1,0 +1,11 @@
+# Environment variables (NEVER PUSH THESE)
+.env
+.env.local
+.env.development
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.next/

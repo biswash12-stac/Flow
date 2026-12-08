@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/*
+ * Brand palette (approved 2026-12-05):
+ *   Deep Forest Green #1C2925  primary: sidebar, headers, prominent UI, body text
+ *   Rich Mocha Brown  #795548  secondary: selected states, focus rings, warm tints
+ *   Champagne Gold    #D6B982  accent: buttons, icons and highlights on dark or as fills
+ * Gold is only 1.75:1 on the light background, so text and links on light surfaces
+ * use a deep gold (#7A5A1F, 5.9:1). Text on gold is forest green (8.0:1).
+ * Neutral off-white surfaces keep the 60% calm.
+ */
+@theme {
+  --color-bg: #f8f6f1;
+  --color-surface: #ffffff;
+  --color-soft: #f1ece3;
+  --color-line: #e4dcce;
+  --color-ink: #1c2925;
+  --color-muted: #4f5b55;
+  --color-faint: #5f6a64;
+
+  --color-side: #1c2925;
+  --color-side-ink: #f5f1e8;
+  --color-side-muted: #b9c2bc;
+
+  --color-gold: #d6b982;
+  --color-gold-hover: #c9a96b;
+  --color-mocha: #795548;
+  --color-mocha-soft: #f3ece8;
+  --color-focus: #795548;
+
+  --color-accent: #7a5a1f;
+  --color-accent-fill: #b8955a;
+  --color-accent-soft: #f6eedd;
+
+  --color-good: #15803d;
+  --color-good-soft: #f0fdf4;
+  --color-bad: #dc2626;
+  --color-bad-soft: #fef2f2;
+  --color-warn: #a16207;
+  --color-warn-soft: #fefce8;
+
+  --shadow-card: 0 1px 2px rgb(28 41 37 / 0.05), 0 2px 6px rgb(28 41 37 / 0.04);
+
+  --font-sans: var(--font-fira-sans), ui-sans-serif, system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Numbers line up in tables and don't jitter when they change (tabular figures, same face as the text). */
+.num { font-variant-numeric: tabular-nums; }
+
+/* Press feedback: the interface heard you. */
+.press { transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+.press:active:not(:disabled) { transform: scale(0.97); }
+
+/* Native <dialog>: enter with @starting-style, exit faster than enter. */
+dialog.modal {
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 150ms ease, transform 150ms var(--ease-out), overlay 150ms allow-discrete, display 150ms allow-discrete;
+}
+dialog.modal[open] {
+  opacity: 1;
+  transform: scale(1);
+  transition-duration: 220ms;
+  @starting-style { opacity: 0; transform: scale(0.96); }
+}
+dialog.modal::backdrop { background: rgb(9 9 11 / 0); transition: background-color 220ms ease, overlay 220ms allow-discrete, display 220ms allow-discrete; }
+dialog.modal[open]::backdrop { background: rgb(9 9 11 / 0.4); @starting-style { background: rgb(9 9 11 / 0); } }
+
+/* One gentle entrance per page, not per element. */
+.enter { animation: enter 280ms var(--ease-out) both; }
+@keyframes enter { from { opacity: 0; transform: translateY(6px); } }
+
+/* Bars grow from their baseline; scaleX/Y keeps it on the compositor. */
+.grow-x { transform-origin: left; animation: grow-x 500ms var(--ease-out) both; }
+.grow-y { transform-origin: bottom; animation: grow-y 500ms var(--ease-out) both; }
+@keyframes grow-x { from { transform: scaleX(0.02); } }
+@keyframes grow-y { from { transform: scaleY(0.02); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .enter, .grow-x, .grow-y { animation: none; }
+  .press:active:not(:disabled) { transform: none; }
+  dialog.modal, dialog.modal[open] { transform: none; }
+}
