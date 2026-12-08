@@ -1,11 +1,6 @@
-# Environment variables (NEVER PUSH THESE)
+node_modules/
 .env
 .env.local
-.env.development
-
-# Dependencies
-node_modules/
-
-# Build output
-dist/
 .next/
+dist/
+# Add whatever else was in there from GitHub, like .DS_Store
