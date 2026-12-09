@@ -1,1 +1,0 @@
-{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"},{"v":{"$numberInt":"2"},"key":{"owner":{"$numberInt":"1"}},"name":"owner_1"},{"v":{"$numberInt":"2"},"key":{"owner":{"$numberInt":"1"},"date":{"$numberInt":"-1"}},"name":"owner_1_date_-1"}],"uuid":"b24ad79b570e4a3b8b85718e5bc83bf0","collectionName":"workouts","type":"collection"}
