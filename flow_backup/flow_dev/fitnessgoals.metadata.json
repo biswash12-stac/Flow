@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"},{"v":{"$numberInt":"2"},"key":{"owner":{"$numberInt":"1"}},"name":"owner_1","unique":true}],"uuid":"9efbff8af8324af5a079c03dbf01b86d","collectionName":"fitnessgoals","type":"collection"}

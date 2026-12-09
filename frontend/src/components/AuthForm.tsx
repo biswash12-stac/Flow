@@ -18,9 +18,14 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  useEffect(() => {
-    if (user) router.replace("/dashboard");
-  }, [user, router]);
+ useEffect(() => {
+  if (!user) return;
+  if (user.role === "admin") {
+    router.replace("/admin/plans");
+  } else {
+    router.replace("/dashboard");
+  }
+}, [user, router]);
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, [k]: e.target.value });
 

@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"},{"v":{"$numberInt":"2"},"key":{"owner":{"$numberInt":"1"}},"name":"owner_1"},{"v":{"$numberInt":"2"},"key":{"owner":{"$numberInt":"1"},"status":{"$numberInt":"1"}},"name":"owner_1_status_1"}],"uuid":"97b9adce21694a41ac21181cfa5342f3","collectionName":"goals","type":"collection"}
