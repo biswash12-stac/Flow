@@ -27,6 +27,40 @@ router.get("/usage", authMiddleware, async (req: AuthRequest, res) => {
   res.json({ data: { plan, used, limit: Number.isFinite(max) ? max : null } });
 });
 
+// Delete an entire semester workspace (all subjects in it).
+// Must be declared BEFORE the crudRouter so ":semester" isn't treated as an _id.
+// Refuses if any subject in the workspace still has assignments / lab reports.
+router.delete("/semester/:semester", authMiddleware, async (req: AuthRequest, res, next) => {
+  try {
+    const owner = new Types.ObjectId(req.userId);
+    const target = semesterKey(String(req.params.semester));
+
+    // Find subjects belonging to this semester, matching via semesterKey (handles "6" / "Sem 6" / "Semester 6").
+    const subjects = await Subject.find({ owner }).select("_id semester");
+    const ids = subjects.filter((s) => semesterKey(s.semester) === target).map((s) => s._id);
+
+    if (ids.length === 0) {
+      res.json({ data: { deleted: 0 } });
+      return;
+    }
+
+    const inUse =
+      (await Assignment.countDocuments({ owner, subject: { $in: ids } })) +
+      (await LabReport.countDocuments({ owner, subject: { $in: ids } }));
+
+    if (inUse) {
+      throw new ConflictError(
+        `This semester has ${inUse} assignment${inUse === 1 ? "" : "s"} or lab report${inUse === 1 ? "" : "s"}. Move or delete them before removing the workspace.`
+      );
+    }
+
+    const result = await Subject.deleteMany({ _id: { $in: ids }, owner });
+    res.json({ data: { deleted: result.deletedCount } });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // A subject still used by assignments or lab reports can't be deleted (they would lose their subject).
 router.delete("/:id", authMiddleware, async (req: AuthRequest, res, next) => {
   const where = { owner: new Types.ObjectId(req.userId), subject: String(req.params.id) };
